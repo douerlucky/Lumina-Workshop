@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://tf8gg46e5bm6"]
+
+[ext_resource type="Texture2D" uid="uid://brquym2umhgt6" path="res://assets/props/outdoor_shrine/crystal_pedestal.png" id="1_0qkcp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_base"]
+size = Vector2(16, 12)
+
+[node name="CrystalPedestal" type="StaticBody2D" unique_id=517067439]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=949366654]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_base")
+
+[node name="PedestalSprite" type="Sprite2D" parent="." unique_id=1890432111]
+position = Vector2(0, -9)
+texture = ExtResource("1_0qkcp")
+
+[node name="Crystal" type="Sprite2D" parent="." unique_id=1154487606]
+position = Vector2(0, -14)
+offset = Vector2(0, -8)

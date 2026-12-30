@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bnujm53vqhw6h"]
+
+[ext_resource type="SpriteFrames" uid="uid://dul5n26uerxuh" path="res://assets/characters/lumina/lumina_frames.tres" id="1_frames"]
+[ext_resource type="Script" uid="uid://dkandyo8yqjem" path="res://scenes/player/lumia.gd" id="1_lrhlg"]
+[ext_resource type="PackedScene" uid="uid://btp1hnlxg1fcc" path="res://scenes/ui/key_prompt.tscn" id="3_oyg3q"]
+[ext_resource type="Texture2D" path="res://assets/characters/foot_shadow.svg" id="4_shadow"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
+size = Vector2(12, 8)
+
+[node name="Lumina" type="CharacterBody2D" unique_id=193699114]
+script = ExtResource("1_lrhlg")
+
+[node name="FootShadow" type="Sprite2D" parent="."]
+texture = ExtResource("4_shadow")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=204325498]
+position = Vector2(0, -20)
+scale = Vector2(0.5, 0.5)
+sprite_frames = ExtResource("1_frames")
+animation = &"idle_down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1216712745]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_feet")
+
+[node name="KeyPrompt" parent="." unique_id=1129188329 instance=ExtResource("3_oyg3q")]
+visible = false
+offset_left = -22.0
+offset_top = -54.0
+offset_right = 22.0
+offset_bottom = -39.0

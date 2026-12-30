@@ -1,0 +1,80 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://c2p12e4xdhkft"]
+
+[ext_resource type="Texture2D" uid="uid://bf7bcstbssrtf" path="res://assets/props/moonlit_swan_lake/goose_sheet_32.png" id="1_jptja"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1iq0"]
+atlas = ExtResource("1_jptja")
+region = Rect2(0, 32, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_23bas"]
+atlas = ExtResource("1_jptja")
+region = Rect2(32, 32, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wgeud"]
+atlas = ExtResource("1_jptja")
+region = Rect2(64, 32, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b1cio"]
+atlas = ExtResource("1_jptja")
+region = Rect2(96, 32, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j6lbj"]
+atlas = ExtResource("1_jptja")
+region = Rect2(0, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a3cjx"]
+atlas = ExtResource("1_jptja")
+region = Rect2(32, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rop1h"]
+atlas = ExtResource("1_jptja")
+region = Rect2(64, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vhgij"]
+atlas = ExtResource("1_jptja")
+region = Rect2(96, 0, 32, 32)
+filter_clip = true
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f1iq0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_23bas")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wgeud")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b1cio")
+}],
+"loop": 1,
+"name": &"honk_flap",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j6lbj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a3cjx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rop1h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vhgij")
+}],
+"loop": 1,
+"name": &"waddle_chase",
+"speed": 10.0
+}]

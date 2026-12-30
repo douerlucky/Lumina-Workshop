@@ -1,0 +1,9 @@
+[gd_resource type="AtlasTexture" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/props/alchemy_table/glimmer_alchemy_props.png" id="1_3t0vy"]
+
+[resource]
+resource_name = "cauldron"
+atlas = ExtResource("1_3t0vy")
+region = Rect2(32, 64, 80, 64)
+filter_clip = true

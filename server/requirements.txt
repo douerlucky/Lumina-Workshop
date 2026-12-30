@@ -1,0 +1,10 @@
+# Python 3.12 已验证（fastembed 0.10.0 要求 Python >= 3.11）。
+# 安装：python -m pip install -r server/requirements.txt
+# 在线灯灵配置见 server/.env.example；第 2 关模型缓存与 HF_ENDPOINT 说明见该文件与 README。
+flask>=3.0.0,<4
+python-dotenv>=1.0.0,<2
+requests>=2.31.0,<3
+jieba>=0.42.1,<0.43
+# 固定小版本以保证第 2 关 BAAI/bge-small-zh-v1.5 的加载行为可复现；
+# 其依赖（onnxruntime、numpy、huggingface-hub、tokenizers 等）由 fastembed 自动解析。
+fastembed==0.10.0

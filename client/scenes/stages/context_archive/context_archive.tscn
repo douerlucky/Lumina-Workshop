@@ -1,0 +1,426 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/stages/context_archive/context_archive.gd" id="1_stage"]
+[ext_resource type="TileSet" path="res://assets/tilesets/shared/indoor/workshop_interior.tres" id="2_tiles"]
+[ext_resource type="Script" path="res://scenes/stages/context_archive/archive_room.gd" id="3_room"]
+[ext_resource type="PackedScene" path="res://scenes/player/lumia.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/props/star_gate.tscn" id="5_gate"]
+[ext_resource type="PackedScene" path="res://scenes/ui/lamp_panel.tscn" id="6_lamp"]
+[ext_resource type="PackedScene" path="res://scenes/ui/stele_panel.tscn" id="7_page"]
+[ext_resource type="Script" path="res://scenes/stages/context_archive/archive_pages.gd" id="8_pages"]
+[ext_resource type="Texture2D" path="res://assets/props/alchemy_table/glimmer_alchemy_props.png" id="9_atlas"]
+[ext_resource type="Texture2D" path="res://assets/props/outdoor_shrine/lamp_spirit.png" id="10_spirit"]
+[ext_resource type="PackedScene" path="res://scenes/props/lamp_spirit.tscn" id="spirit"]
+[ext_resource type="Texture2D" path="res://assets/props/flower_garden/sliced/lantern_lit.png" id="11_lantern"]
+[ext_resource type="Texture2D" path="res://assets/props/flower_garden/sliced/pot_flowering.png" id="12_pot"]
+[ext_resource type="Texture2D" path="res://assets/props/context_archive/glow_soft.png" id="13_glow"]
+[ext_resource type="Texture2D" path="res://assets/props/context_archive/page_graph.png" id="14_page"]
+[ext_resource type="Texture2D" path="res://assets/props/outdoor_shrine/rule_stele.png" id="15_stele"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_inscription"]
+size = Vector2(30, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stele_base"]
+size = Vector2(22, 14)
+
+[sub_resource type="AtlasTexture" id="Atlas_bookshelf"]
+atlas = ExtResource("9_atlas")
+region = Rect2(16, 272, 80, 80)
+
+[sub_resource type="AtlasTexture" id="Atlas_distill"]
+atlas = ExtResource("9_atlas")
+region = Rect2(128, 288, 80, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_drawers"]
+atlas = ExtResource("9_atlas")
+region = Rect2(240, 288, 48, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_lectern"]
+atlas = ExtResource("9_atlas")
+region = Rect2(336, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_sconce"]
+atlas = ExtResource("9_atlas")
+region = Rect2(320, 304, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_banner"]
+atlas = ExtResource("9_atlas")
+region = Rect2(384, 288, 32, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_lavender"]
+atlas = ExtResource("9_atlas")
+region = Rect2(48, 400, 32, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_candles"]
+atlas = ExtResource("9_atlas")
+region = Rect2(240, 400, 32, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_books"]
+atlas = ExtResource("9_atlas")
+region = Rect2(336, 416, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_barrel"]
+atlas = ExtResource("9_atlas")
+region = Rect2(432, 384, 48, 64)
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_h"]
+size = Vector2(197, 14)
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_v"]
+size = Vector2(14, 221)
+
+[sub_resource type="RectangleShape2D" id="Shape_south"]
+size = Vector2(442, 14)
+
+[sub_resource type="RectangleShape2D" id="Shape_gate_back"]
+size = Vector2(56, 10)
+
+[sub_resource type="RectangleShape2D" id="Shape_furnace"]
+size = Vector2(80, 76)
+
+[sub_resource type="RectangleShape2D" id="Shape_bookshelf"]
+size = Vector2(64, 18)
+
+[sub_resource type="RectangleShape2D" id="Shape_bench"]
+size = Vector2(54, 14)
+
+[sub_resource type="RectangleShape2D" id="Shape_drawers"]
+size = Vector2(36, 14)
+
+[sub_resource type="RectangleShape2D" id="Shape_lectern"]
+size = Vector2(36, 12)
+
+[sub_resource type="RectangleShape2D" id="Shape_barrel"]
+size = Vector2(30, 14)
+
+[sub_resource type="RectangleShape2D" id="Shape_small"]
+size = Vector2(10, 8)
+
+[sub_resource type="RectangleShape2D" id="Shape_pot"]
+size = Vector2(20, 8)
+
+[node name="ContextArchive" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_stage")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 540.0
+offset_bottom = 330.0
+mouse_filter = 2
+color = Color(0.051, 0.055, 0.114, 1)
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(240, 135)
+anchor_mode = 1
+
+[node name="Floor" type="TileMapLayer" parent="."]
+modulate = Color(0.5, 0.46, 0.62, 1)
+tile_set = ExtResource("2_tiles")
+
+[node name="Room" type="Node2D" parent="."]
+script = ExtResource("3_room")
+
+[node name="Boundaries" type="StaticBody2D" parent="."]
+
+[node name="NorthWest" type="CollisionShape2D" parent="Boundaries"]
+position = Vector2(122, 60)
+shape = SubResource("Shape_wall_h")
+
+[node name="NorthEast" type="CollisionShape2D" parent="Boundaries"]
+position = Vector2(358, 60)
+shape = SubResource("Shape_wall_h")
+
+[node name="GateBack" type="CollisionShape2D" parent="Boundaries"]
+position = Vector2(240, 35)
+shape = SubResource("Shape_gate_back")
+
+[node name="West" type="CollisionShape2D" parent="Boundaries"]
+position = Vector2(18, 147)
+shape = SubResource("Shape_wall_v")
+
+[node name="East" type="CollisionShape2D" parent="Boundaries"]
+position = Vector2(462, 147)
+shape = SubResource("Shape_wall_v")
+
+[node name="South" type="CollisionShape2D" parent="Boundaries"]
+position = Vector2(240, 252)
+shape = SubResource("Shape_south")
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="LanternLeft" type="Sprite2D" parent="Props"]
+position = Vector2(168, 86)
+texture = ExtResource("11_lantern")
+offset = Vector2(0, -12)
+
+[node name="LanternRight" type="Sprite2D" parent="Props"]
+position = Vector2(312, 86)
+texture = ExtResource("11_lantern")
+offset = Vector2(0, -12)
+
+[node name="BannerLeft" type="Sprite2D" parent="Props"]
+position = Vector2(172, 52)
+scale = Vector2(0.68, 0.68)
+texture = SubResource("Atlas_banner")
+offset = Vector2(0, -24)
+
+[node name="BannerRight" type="Sprite2D" parent="Props"]
+position = Vector2(308, 52)
+scale = Vector2(0.68, 0.68)
+texture = SubResource("Atlas_banner")
+offset = Vector2(0, -24)
+
+[node name="SconceLeft" type="Sprite2D" parent="Props"]
+position = Vector2(196, 46)
+scale = Vector2(0.7, 0.7)
+texture = SubResource("Atlas_sconce")
+offset = Vector2(0, -14)
+
+[node name="SconceRight" type="Sprite2D" parent="Props"]
+position = Vector2(284, 46)
+scale = Vector2(0.7, 0.7)
+texture = SubResource("Atlas_sconce")
+offset = Vector2(0, -14)
+
+[node name="IvyBookshelfLeft" type="Sprite2D" parent="Props"]
+position = Vector2(100, 122)
+scale = Vector2(0.88, 0.88)
+texture = SubResource("Atlas_bookshelf")
+offset = Vector2(0, -39)
+
+[node name="IvyBookshelfRight" type="Sprite2D" parent="Props"]
+position = Vector2(376, 122)
+scale = Vector2(0.88, 0.88)
+texture = SubResource("Atlas_bookshelf")
+offset = Vector2(0, -39)
+
+[node name="DistillationBench" type="Sprite2D" parent="Props"]
+position = Vector2(86, 228)
+scale = Vector2(0.72, 0.72)
+texture = SubResource("Atlas_distill")
+offset = Vector2(0, -30)
+
+[node name="PotFlower" type="Sprite2D" parent="Props"]
+position = Vector2(104, 196)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("12_pot")
+offset = Vector2(0, -8)
+
+[node name="CrystalDrawers" type="Sprite2D" parent="Props"]
+position = Vector2(436, 212)
+scale = Vector2(0.8, 0.8)
+texture = SubResource("Atlas_drawers")
+offset = Vector2(0, -26)
+
+[node name="Spellbooks" type="Sprite2D" parent="Props"]
+position = Vector2(424, 182)
+scale = Vector2(0.62, 0.62)
+texture = SubResource("Atlas_books")
+offset = Vector2(0, -13)
+
+[node name="RecipeLectern" type="Sprite2D" parent="Props"]
+position = Vector2(436, 140)
+scale = Vector2(0.65, 0.65)
+texture = SubResource("Atlas_lectern")
+offset = Vector2(0, -29)
+
+[node name="ScrollBarrelRight" type="Sprite2D" parent="Props"]
+position = Vector2(344, 226)
+scale = Vector2(0.68, 0.68)
+texture = SubResource("Atlas_barrel")
+offset = Vector2(0, -26)
+
+[node name="ScrollBarrelLeft" type="Sprite2D" parent="Props"]
+position = Vector2(40, 240)
+scale = Vector2(0.68, 0.68)
+texture = SubResource("Atlas_barrel")
+offset = Vector2(0, -26)
+
+[node name="LavenderPot" type="Sprite2D" parent="Props"]
+position = Vector2(42, 152)
+scale = Vector2(0.78, 0.78)
+texture = SubResource("Atlas_lavender")
+offset = Vector2(0, -23)
+
+[node name="BrassCandlesLeft" type="Sprite2D" parent="Props"]
+position = Vector2(42, 186)
+scale = Vector2(0.72, 0.72)
+texture = SubResource("Atlas_candles")
+offset = Vector2(0, -19)
+
+[node name="Fixtures" type="StaticBody2D" parent="."]
+
+[node name="Furnace" type="CollisionShape2D" parent="Fixtures"]
+position = Vector2(240, 132)
+shape = SubResource("Shape_furnace")
+
+[node name="BookshelfLeft" type="CollisionShape2D" parent="Fixtures"]
+position = Vector2(100, 112)
+shape = SubResource("Shape_bookshelf")
+
+[node name="BookshelfRight" type="CollisionShape2D" parent="Fixtures"]
+position = Vector2(376, 112)
+shape = SubResource("Shape_bookshelf")
+
+[node name="TeaBench" type="CollisionShape2D" parent="Fixtures"]
+position = Vector2(86, 222)
+shape = SubResource("Shape_bench")
+
+[node name="PotFlower" type="CollisionShape2D" parent="Fixtures"]
+position = Vector2(104, 192)
+shape = SubResource("Shape_small")
+
+[node name="Spellbooks" type="CollisionShape2D" parent="Fixtures"]
+position = Vector2(424, 178)
+shape = SubResource("Shape_pot")
+
+[node name="CrystalDrawers" type="CollisionShape2D" parent="Fixtures"]
+position = Vector2(436, 206)
+shape = SubResource("Shape_drawers")
+
+[node name="RecipeLectern" type="CollisionShape2D" parent="Fixtures"]
+position = Vector2(436, 134)
+shape = SubResource("Shape_lectern")
+
+[node name="ScrollBarrelRight" type="CollisionShape2D" parent="Fixtures"]
+position = Vector2(344, 219)
+shape = SubResource("Shape_barrel")
+
+[node name="ScrollBarrelLeft" type="CollisionShape2D" parent="Fixtures"]
+position = Vector2(40, 233)
+shape = SubResource("Shape_barrel")
+
+[node name="LanternLeft" type="CollisionShape2D" parent="Fixtures"]
+position = Vector2(168, 81)
+shape = SubResource("Shape_small")
+
+[node name="LanternRight" type="CollisionShape2D" parent="Fixtures"]
+position = Vector2(312, 81)
+shape = SubResource("Shape_small")
+
+[node name="LavenderPot" type="CollisionShape2D" parent="Fixtures"]
+position = Vector2(42, 147)
+shape = SubResource("Shape_pot")
+
+[node name="BrassCandlesLeft" type="CollisionShape2D" parent="Fixtures"]
+position = Vector2(42, 182)
+shape = SubResource("Shape_pot")
+
+[node name="Pages" type="Node2D" parent="."]
+script = ExtResource("8_pages")
+
+[node name="Objects" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Stele" type="Area2D" parent="Objects"]
+position = Vector2(147, 202)
+collision_layer = 0
+monitorable = false
+
+[node name="Inscription" type="Sprite2D" parent="Objects/Stele"]
+position = Vector2(0, -5)
+texture = ExtResource("15_stele")
+
+[node name="ReadingArea" type="CollisionShape2D" parent="Objects/Stele"]
+shape = SubResource("RectangleShape2D_inscription")
+
+[node name="Base" type="StaticBody2D" parent="Objects/Stele"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Stele/Base"]
+shape = SubResource("RectangleShape2D_stele_base")
+
+[node name="StarGate" parent="Objects" instance=ExtResource("5_gate")]
+position = Vector2(240, 52)
+
+[node name="LampSpirit" parent="Objects" node_paths=PackedStringArray("player", "panel") instance=ExtResource("spirit")]
+player = NodePath("../Lumina")
+panel = NodePath("../../HUD/LampPanel")
+
+[node name="Lumina" parent="Objects" instance=ExtResource("4_player")]
+position = Vector2(240, 236)
+
+[node name="CarriedGlow" type="Sprite2D" parent="Objects/Lumina"]
+visible = false
+z_index = 1
+modulate = Color(1, 1, 1, 0.55)
+position = Vector2(18, -28)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("13_glow")
+
+[node name="CarriedPage" type="Sprite2D" parent="Objects/Lumina"]
+visible = false
+z_index = 2
+position = Vector2(18, -28)
+texture = ExtResource("14_page")
+
+[node name="Imp" type="Sprite2D" parent="Objects"]
+visible = false
+z_index = 3
+position = Vector2(322, 206)
+texture = ExtResource("10_spirit")
+self_modulate = Color(2.3, 0.42, 0.85, 1)
+
+[node name="LeftHorn" type="Polygon2D" parent="Objects/Imp"]
+polygon = PackedVector2Array(-4, -3, -9, -4, -11, -12, -7, -8, -4, -7)
+color = Color(1, 0.57, 0.75, 1)
+
+[node name="RightHorn" type="Polygon2D" parent="Objects/Imp"]
+polygon = PackedVector2Array(4, -3, 9, -4, 11, -12, 7, -8, 4, -7)
+color = Color(1, 0.57, 0.75, 1)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Flash" type="ColorRect" parent="HUD"]
+offset_right = 480.0
+offset_bottom = 270.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="StageTitle" type="Label" parent="HUD"]
+offset_left = 10.0
+offset_top = 7.0
+offset_right = 150.0
+offset_bottom = 21.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.91, 0.87, 0.95, 1)
+theme_override_colors/font_shadow_color = Color(0.03, 0.02, 0.07, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 10
+text = "星灯藏书阁"
+
+[node name="Objective" type="Label" parent="HUD"]
+visible = false
+offset_left = 12.0
+offset_top = 250.0
+offset_right = 468.0
+offset_bottom = 269.0
+mouse_filter = 2
+theme_override_colors/font_shadow_color = Color(0.05, 0.03, 0.08, 1)
+theme_override_colors/font_color = Color(1, 0.91, 0.67, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Toast" type="Label" parent="HUD"]
+visible = false
+offset_left = 90.0
+offset_top = 250.0
+offset_right = 390.0
+offset_bottom = 269.0
+mouse_filter = 2
+theme_override_colors/font_shadow_color = Color(0.03, 0.02, 0.07, 1)
+theme_override_colors/font_color = Color(1, 0.82, 0.6, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LampPanel" parent="HUD" instance=ExtResource("6_lamp")]
+
+[node name="PagePanel" parent="HUD" instance=ExtResource("7_page")]

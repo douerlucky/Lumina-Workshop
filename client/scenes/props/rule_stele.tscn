@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b26e27wi7xmpi"]
+
+[ext_resource type="Texture2D" uid="uid://c8h3qwncigkjw" path="res://assets/props/outdoor_shrine/rule_stele.png" id="1_stele"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stele"]
+size = Vector2(46, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stele_base"]
+size = Vector2(22, 18)
+
+[node name="RuleStele" type="Area2D" unique_id=1250455573]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1481821930]
+shape = SubResource("RectangleShape2D_stele")
+
+[node name="Stele" type="StaticBody2D" parent="." unique_id=189677807]
+position = Vector2(-4, -10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stele" unique_id=62513692]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_stele_base")
+
+[node name="Sprite2D" type="Sprite2D" parent="Stele" unique_id=404473613]
+texture = ExtResource("1_stele")

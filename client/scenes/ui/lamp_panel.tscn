@@ -1,0 +1,206 @@
+[gd_scene format=3 uid="uid://cfv22pvcwv4nm"]
+
+[ext_resource type="Script" uid="uid://8n8u8wqkrg2v" path="res://scenes/ui/lamp_panel.gd" id="1_panel"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_disabled"]
+content_margin_left = 5.0
+content_margin_top = 2.0
+content_margin_right = 5.0
+content_margin_bottom = 2.0
+bg_color = Color(0.2, 0.25, 0.32, 0.7)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_focus"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.353, 0.784, 0.98, 0.85)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_hover"]
+content_margin_left = 5.0
+content_margin_top = 2.0
+content_margin_right = 5.0
+content_margin_bottom = 2.0
+bg_color = Color(0.376, 0.647, 0.98, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
+content_margin_left = 5.0
+content_margin_top = 2.0
+content_margin_right = 5.0
+content_margin_bottom = 2.0
+bg_color = Color(0.231, 0.51, 0.965, 0.92)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_field"]
+content_margin_left = 5.0
+content_margin_top = 4.0
+content_margin_right = 5.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.32)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.14)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="Theme" id="Theme_panel"]
+default_font_size = 6
+Button/colors/font_color = Color(0.96, 0.98, 1, 1)
+Button/colors/font_disabled_color = Color(0.62, 0.69, 0.74, 0.8)
+Button/styles/disabled = SubResource("StyleBoxFlat_button_disabled")
+Button/styles/focus = SubResource("StyleBoxFlat_focus")
+Button/styles/hover = SubResource("StyleBoxFlat_button_hover")
+Button/styles/normal = SubResource("StyleBoxFlat_button")
+Button/styles/pressed = SubResource("StyleBoxFlat_button_hover")
+TextEdit/colors/caret_color = Color(0.353, 0.784, 0.98, 1)
+TextEdit/colors/font_color = Color(0.95, 0.98, 1, 1)
+TextEdit/colors/font_placeholder_color = Color(0.68, 0.74, 0.8, 0.75)
+TextEdit/constants/line_spacing = 2
+TextEdit/styles/focus = SubResource("StyleBoxFlat_focus")
+TextEdit/styles/normal = SubResource("StyleBoxFlat_field")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.063, 0.078, 0.106, 0.78)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.16)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+expand_margin_left = 8.0
+expand_margin_top = 8.0
+expand_margin_right = 8.0
+expand_margin_bottom = 8.0
+shadow_color = Color(0, 0, 0, 0.3)
+shadow_size = 5
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slot"]
+content_margin_left = 1.0
+content_margin_top = 1.0
+content_margin_right = 1.0
+content_margin_bottom = 1.0
+bg_color = Color(0, 0, 0, 0.35)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.15)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slot_incorrect"]
+content_margin_left = 1.0
+content_margin_top = 1.0
+content_margin_right = 1.0
+content_margin_bottom = 1.0
+bg_color = Color(0.28, 0.18, 0.16, 0.7)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.78, 0.55, 0.9)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="LampPanel" type="PanelContainer" unique_id=1992684722]
+visible = false
+custom_minimum_size = Vector2(136, 0)
+offset_right = 136.0
+theme = SubResource("Theme_panel")
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+script = ExtResource("1_panel")
+slot_style = SubResource("StyleBoxFlat_slot")
+incorrect_slot_style = SubResource("StyleBoxFlat_slot_incorrect")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1392351360]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 4
+
+[node name="Contents" type="VBoxContainer" parent="Margin" unique_id=1298185500]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Header" type="HBoxContainer" parent="Margin/Contents" unique_id=1749597608]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Margin/Contents/Header" unique_id=1749597609]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
+theme_override_font_sizes/font_size = 6
+text = "灯灵"
+
+[node name="EscHint" type="Label" parent="Margin/Contents/Header" unique_id=1749597610]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.82, 0.88, 0.6)
+theme_override_font_sizes/font_size = 6
+text = "ESC 收回"
+vertical_alignment = 1
+
+[node name="Instruction" type="TextEdit" parent="Margin/Contents" unique_id=1214736015]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+placeholder_text = "输入排序指令"
+wrap_mode = 1
+
+[node name="Submit" type="Button" parent="Margin/Contents" unique_id=1305732349]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 13)
+layout_mode = 2
+tooltip_text = "Enter 提交，Shift + Enter 换行"
+text = "提交"
+
+[node name="FeedbackScroll" type="ScrollContainer" parent="Margin/Contents" unique_id=900708305]
+layout_mode = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="Feedback" type="Label" parent="Margin/Contents/FeedbackScroll" unique_id=1391129566]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="Preview" type="HBoxContainer" parent="Margin/Contents" unique_id=998280936]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[connection signal="focus_entered" from="Margin/Contents/Instruction" to="." method="_on_instruction_focus_entered"]
+[connection signal="focus_exited" from="Margin/Contents/Instruction" to="." method="_on_instruction_focus_exited"]
+[connection signal="gui_input" from="Margin/Contents/Instruction" to="." method="_on_instruction_gui_input"]
+[connection signal="text_changed" from="Margin/Contents/Instruction" to="." method="_on_instruction_text_changed"]
+[connection signal="pressed" from="Margin/Contents/Submit" to="." method="_on_submit_pressed"]

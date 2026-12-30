@@ -1,0 +1,14 @@
+[gd_resource type="TileSet" format=3 uid="uid://osbr7kpcilvn"]
+
+[ext_resource type="Texture2D" uid="uid://40ph5anfe1d5" path="res://assets/tilesets/swan_lake/swan_lake_water_16.png" id="1_water"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_water"]
+resource_name = "月光天鹅湖水面 · 16×16"
+texture = ExtResource("1_water")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+
+[resource]
+sources/0 = SubResource("TileSetAtlasSource_water")

@@ -1,0 +1,22 @@
+[gd_resource type="TileSet" format=3 uid="uid://iismfpivysyl"]
+
+[ext_resource type="Texture2D" uid="uid://cjcy32joba5v0" path="res://assets/tilesets/alchemy_table/glimmer_alchemy_16.png" id="1_wdk1w"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lnvwe"]
+resource_name = "微光炼金台 · 16×16"
+texture = ExtResource("1_wdk1w")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+
+[resource]
+sources/0 = SubResource("TileSetAtlasSource_lnvwe")

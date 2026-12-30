@@ -1,0 +1,263 @@
+{
+  "image": "glimmer_alchemy_props.png",
+  "base_tile_size": [
+    16,
+    16
+  ],
+  "size": [
+    528,
+    464
+  ],
+  "sprites": {
+    "cauldron": {
+      "region": [
+        32,
+        64,
+        80,
+        64
+      ],
+      "anchor": [
+        40,
+        64
+      ],
+      "liquid_center": [
+        40,
+        13
+      ]
+    },
+    "potion_cabinet": {
+      "region": [
+        144,
+        16,
+        144,
+        160
+      ],
+      "anchor": [
+        72,
+        156
+      ],
+      "bottle_anchors": [
+        [
+          33,
+          68
+        ],
+        [
+          59,
+          68
+        ],
+        [
+          85,
+          68
+        ],
+        [
+          111,
+          68
+        ]
+      ]
+    },
+    "recipe_lectern": {
+      "region": [
+        336,
+        64,
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "summoning_rune": {
+      "region": [
+        448,
+        80,
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "potion_cold": {
+      "region": [
+        64,
+        208,
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "potion_heat": {
+      "region": [
+        192,
+        208,
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "potion_shadow": {
+      "region": [
+        320,
+        208,
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "potion_honey": {
+      "region": [
+        448,
+        208,
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "ivy_bookshelf": {
+      "region": [
+        16,
+        272,
+        80,
+        80
+      ],
+      "anchor": [
+        40,
+        79
+      ]
+    },
+    "distillation_bench": {
+      "region": [
+        128,
+        288,
+        80,
+        64
+      ],
+      "anchor": [
+        40,
+        62
+      ]
+    },
+    "crystal_drawers": {
+      "region": [
+        240,
+        288,
+        48,
+        64
+      ],
+      "anchor": [
+        24,
+        58
+      ]
+    },
+    "wall_sconce": {
+      "region": [
+        320,
+        304,
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "star_banner": {
+      "region": [
+        384,
+        288,
+        32,
+        48
+      ],
+      "anchor": [
+        16,
+        48
+      ]
+    },
+    "herb_rack": {
+      "region": [
+        448,
+        288,
+        64,
+        48
+      ],
+      "anchor": [
+        32,
+        41
+      ]
+    },
+    "lavender_pot": {
+      "region": [
+        48,
+        400,
+        32,
+        48
+      ],
+      "anchor": [
+        16,
+        47
+      ]
+    },
+    "wooden_crates": {
+      "region": [
+        128,
+        400,
+        64,
+        48
+      ],
+      "anchor": [
+        32,
+        48
+      ]
+    },
+    "brass_candles": {
+      "region": [
+        240,
+        400,
+        32,
+        48
+      ],
+      "anchor": [
+        16,
+        43
+      ]
+    },
+    "spellbooks": {
+      "region": [
+        336,
+        416,
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        29
+      ]
+    },
+    "scroll_barrel": {
+      "region": [
+        432,
+        384,
+        48,
+        64
+      ],
+      "anchor": [
+        24,
+        58
+      ]
+    }
+  }
+}

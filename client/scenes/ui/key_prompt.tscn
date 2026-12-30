@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://btp1hnlxg1fcc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v5vfr"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+bg_color = Color(0.08, 0.1, 0.14, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.25)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0, 0, 0, 0.3)
+shadow_size = 2
+shadow_offset = Vector2(0, 2)
+
+[node name="KeyPrompt" type="PanelContainer" unique_id=1129188329]
+z_index = 10
+z_as_relative = false
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_v5vfr")
+
+[node name="Label" type="Label" parent="." unique_id=429967114]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
+theme_override_font_sizes/font_size = 7
+text = "按 E 交互"
+horizontal_alignment = 1
+vertical_alignment = 1

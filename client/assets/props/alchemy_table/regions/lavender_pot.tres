@@ -1,0 +1,9 @@
+[gd_resource type="AtlasTexture" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/props/alchemy_table/glimmer_alchemy_props.png" id="1_rnwd8"]
+
+[resource]
+resource_name = "lavender_pot"
+atlas = ExtResource("1_rnwd8")
+region = Rect2(48, 400, 32, 48)
+filter_clip = true

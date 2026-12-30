@@ -1,0 +1,369 @@
+{
+  "image": "garden_props.png",
+  "base_tile_size": [
+    16,
+    16
+  ],
+  "size": [
+    320,
+    128
+  ],
+  "fence_port_bits": {
+    "north": 1,
+    "east": 2,
+    "south": 4,
+    "west": 8
+  },
+  "sprites": {
+    "fence_post": {
+      "region": [
+        0,
+        0,
+        16,
+        24
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "map_step": [
+        16,
+        16
+      ],
+      "ports": 0
+    },
+    "fence_straight_horizontal": {
+      "region": [
+        32,
+        0,
+        16,
+        24
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "map_step": [
+        16,
+        16
+      ],
+      "ports": 10
+    },
+    "fence_straight_vertical": {
+      "region": [
+        64,
+        0,
+        16,
+        24
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "map_step": [
+        16,
+        16
+      ],
+      "ports": 5
+    },
+    "fence_corner_top_left": {
+      "region": [
+        96,
+        0,
+        16,
+        24
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "map_step": [
+        16,
+        16
+      ],
+      "ports": 6
+    },
+    "fence_corner_top_right": {
+      "region": [
+        128,
+        0,
+        16,
+        24
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "map_step": [
+        16,
+        16
+      ],
+      "ports": 12
+    },
+    "fence_corner_bottom_left": {
+      "region": [
+        160,
+        0,
+        16,
+        24
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "map_step": [
+        16,
+        16
+      ],
+      "ports": 3
+    },
+    "fence_corner_bottom_right": {
+      "region": [
+        192,
+        0,
+        16,
+        24
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "map_step": [
+        16,
+        16
+      ],
+      "ports": 9
+    },
+    "fence_gate_closed": {
+      "region": [
+        224,
+        0,
+        16,
+        24
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "map_step": [
+        16,
+        16
+      ],
+      "ports": 10
+    },
+    "fence_gate_open": {
+      "region": [
+        256,
+        0,
+        16,
+        24
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "map_step": [
+        16,
+        16
+      ],
+      "ports": 10
+    },
+    "fence_damaged_mossy": {
+      "region": [
+        288,
+        0,
+        16,
+        24
+      ],
+      "anchor": [
+        8,
+        16
+      ],
+      "map_step": [
+        16,
+        16
+      ],
+      "ports": 10
+    },
+    "stone_well": {
+      "region": [
+        16,
+        32,
+        32,
+        40
+      ],
+      "anchor": [
+        16,
+        39
+      ]
+    },
+    "fairy_fountain": {
+      "region": [
+        64,
+        40,
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        31
+      ]
+    },
+    "watering_can": {
+      "region": [
+        120,
+        56,
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "water_bucket": {
+      "region": [
+        160,
+        56,
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "herb_sign": {
+      "region": [
+        200,
+        48,
+        16,
+        24
+      ],
+      "anchor": [
+        8,
+        23
+      ]
+    },
+    "watering_rune": {
+      "region": [
+        240,
+        48,
+        16,
+        24
+      ],
+      "anchor": [
+        8,
+        23
+      ]
+    },
+    "potting_table": {
+      "region": [
+        0,
+        104,
+        32,
+        24
+      ],
+      "anchor": [
+        16,
+        23
+      ]
+    },
+    "pot_empty": {
+      "region": [
+        40,
+        112,
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "pot_sprout": {
+      "region": [
+        64,
+        112,
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "pot_flowering": {
+      "region": [
+        88,
+        112,
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "tools_crate": {
+      "region": [
+        112,
+        104,
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        23
+      ]
+    },
+    "lantern_unlit": {
+      "region": [
+        144,
+        104,
+        16,
+        24
+      ],
+      "anchor": [
+        8,
+        23
+      ]
+    },
+    "lantern_lit": {
+      "region": [
+        168,
+        104,
+        16,
+        24
+      ],
+      "anchor": [
+        8,
+        23
+      ]
+    },
+    "garden_bench": {
+      "region": [
+        192,
+        112,
+        32,
+        16
+      ],
+      "anchor": [
+        16,
+        15
+      ]
+    },
+    "vine_arch": {
+      "region": [
+        240,
+        80,
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        47
+      ]
+    }
+  }
+}

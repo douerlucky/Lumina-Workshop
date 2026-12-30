@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c7e2epsik7mkg"]
+
+[ext_resource type="Texture2D" uid="uid://dvh2bil8o4owl" path="res://assets/props/outdoor_shrine/instruction_rune.png" id="1_rune"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rune"]
+size = Vector2(48, 40)
+
+[node name="RuneArea" type="Area2D" unique_id=1737406663]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1492009162]
+shape = SubResource("RectangleShape2D_rune")
+
+[node name="RuneSprite" type="Sprite2D" parent="." unique_id=833420225]
+texture = ExtResource("1_rune")

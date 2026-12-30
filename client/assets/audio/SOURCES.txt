@@ -1,0 +1,19 @@
+音效与背景音乐来源说明
+
+1. 背景音乐（bgm/）
+   Indie Meditations (Minimalist & Cozy Vibes) — YannZ (Yanni Ziangos)
+   来源：https://opengameart.org/content/indie-meditations-free-music-pack
+   许可：CC BY 4.0（https://creativecommons.org/licenses/by/4.0/），详见 bgm/ATTRIBUTION.txt 与 bgm/license_cc_by_4.0.txt
+   文件：lvl_0_the_tutorial.ogg、lvl_2_the_village.ogg、lvl_3_the_grassland.ogg
+
+2. RPG 交互与魔法音效（sfx/*.ogg）
+   80 CC0 RPG SFX — rubberduck
+   来源：https://opengameart.org/content/80-cc0-rpg-sfx
+   许可：CC0 1.0（https://creativecommons.org/publicdomain/zero/1.0/）
+   已按游戏轻奇幻风格精选 26 个常用音效（翻书、木牌、锁扣、宝石、星门、魔法、火焰、液体等）。
+
+3. 炼金药瓶音效（sfx/bottle-*.wav）
+   Liquid Bottle Drink Set — qubodup
+   来源：https://opengameart.org/content/liquid-bottle-drink-set
+   许可：CC0 1.0（https://creativecommons.org/publicdomain/zero/1.0/）
+   已转为 Godot 原生 WAV 并精选 6 个拔塞与摇晃音效。

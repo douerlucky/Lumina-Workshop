@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bd726gbtyp6p4"]
+
+[ext_resource type="Script" uid="uid://cqfsvhcid6kkj" path="res://scenes/props/magic_bolt.gd" id="1_yqjit"]
+
+[node name="MagicBolt" type="Node2D" unique_id=47723224]
+script = ExtResource("1_yqjit")
+
+[node name="Trail" type="CPUParticles2D" parent="." unique_id=1951201563]
+amount = 20
+lifetime = 0.25
+gravity = Vector2(0, 0)
+scale_amount_min = 2.0
+scale_amount_max = 2.0
+
+[node name="Burst" type="CPUParticles2D" parent="." unique_id=517437107]
+emitting = false
+amount = 14
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+initial_velocity_min = 20.0
+initial_velocity_max = 45.0
+scale_amount_min = 2.0
+scale_amount_max = 2.0

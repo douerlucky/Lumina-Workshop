@@ -1,0 +1,764 @@
+[gd_scene format=4 uid="uid://bfbglfandytli"]
+
+[ext_resource type="Script" uid="uid://dyxnu5reikabf" path="res://scenes/stages/alchemy_table/alchemy_table.gd" id="1_stage"]
+[ext_resource type="Script" uid="uid://cubu2edd2ay14" path="res://scenes/stages/alchemy_table/cauldron.gd" id="2_liquid"]
+[ext_resource type="TileSet" uid="uid://iismfpivysyl" path="res://assets/tilesets/alchemy_table/glimmer_alchemy_16.tres" id="3_tiles"]
+[ext_resource type="PackedScene" uid="uid://bnujm53vqhw6h" path="res://scenes/player/lumia.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/props/star_gate.tscn" id="5_gate"]
+[ext_resource type="PackedScene" uid="uid://cfv22pvcwv4nm" path="res://scenes/ui/lamp_panel.tscn" id="7_lamp"]
+[ext_resource type="PackedScene" path="res://scenes/ui/stele_panel.tscn" id="8_note"]
+[ext_resource type="Texture2D" uid="uid://cdwqaajssgdrl" path="res://assets/props/alchemy_table/glimmer_alchemy_props.png" id="9_props"]
+[ext_resource type="Texture2D" path="res://assets/props/alchemy_table/attention_core.svg" id="12_core"]
+[ext_resource type="PackedScene" path="res://scenes/props/lamp_spirit.tscn" id="16_spirit"]
+
+[sub_resource type="AtlasTexture" id="Atlas_banner"]
+atlas = ExtResource("9_props")
+region = Rect2(384, 288, 32, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_herbs"]
+atlas = ExtResource("9_props")
+region = Rect2(448, 288, 64, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_sconce"]
+atlas = ExtResource("9_props")
+region = Rect2(320, 304, 32, 32)
+
+[sub_resource type="Gradient" id="Gradient_glow"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="LightTex_radial"]
+gradient = SubResource("Gradient_glow")
+width = 96
+height = 96
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_bounds"]
+
+[sub_resource type="RectangleShape2D" id="Rectangle_north_side"]
+size = Vector2(222, 24)
+
+[sub_resource type="AtlasTexture" id="Atlas_bookshelf"]
+atlas = ExtResource("9_props")
+region = Rect2(16, 272, 80, 80)
+
+[sub_resource type="RectangleShape2D" id="Rectangle_wall_prop"]
+size = Vector2(48, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_distill"]
+atlas = ExtResource("9_props")
+region = Rect2(128, 288, 80, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_drawers"]
+atlas = ExtResource("9_props")
+region = Rect2(240, 288, 48, 64)
+
+[sub_resource type="RectangleShape2D" id="Rectangle_corner_prop"]
+size = Vector2(36, 22)
+
+[sub_resource type="RectangleShape2D" id="Rectangle_lectern_area"]
+size = Vector2(78, 72)
+
+[sub_resource type="RectangleShape2D" id="Rectangle_lectern_body"]
+size = Vector2(32, 16)
+
+[sub_resource type="AtlasTexture" id="Atlas_lectern"]
+atlas = ExtResource("9_props")
+region = Rect2(336, 64, 64, 64)
+
+[sub_resource type="RectangleShape2D" id="Rectangle_station"]
+size = Vector2(72, 64)
+
+[sub_resource type="RectangleShape2D" id="Rectangle_pot"]
+size = Vector2(46, 20)
+
+[sub_resource type="RectangleShape2D" id="Rectangle_core"]
+size = Vector2(78, 74)
+
+[sub_resource type="AtlasTexture" id="Atlas_rune"]
+atlas = ExtResource("9_props")
+region = Rect2(448, 80, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_cauldron"]
+atlas = ExtResource("9_props")
+region = Rect2(32, 64, 80, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_cabinet"]
+atlas = ExtResource("9_props")
+region = Rect2(144, 16, 144, 160)
+
+[sub_resource type="RectangleShape2D" id="Rectangle_cabinet_body"]
+size = Vector2(84, 92)
+
+[sub_resource type="RectangleShape2D" id="Rectangle_supply"]
+size = Vector2(22, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_cold"]
+atlas = ExtResource("9_props")
+region = Rect2(64, 208, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_heat"]
+atlas = ExtResource("9_props")
+region = Rect2(192, 208, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_shadow"]
+atlas = ExtResource("9_props")
+region = Rect2(320, 208, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_honey"]
+atlas = ExtResource("9_props")
+region = Rect2(448, 208, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_lavender"]
+atlas = ExtResource("9_props")
+region = Rect2(48, 400, 32, 48)
+
+[sub_resource type="RectangleShape2D" id="Rectangle_small_prop"]
+size = Vector2(18, 12)
+
+[sub_resource type="AtlasTexture" id="Atlas_crates"]
+atlas = ExtResource("9_props")
+region = Rect2(128, 400, 64, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_candles"]
+atlas = ExtResource("9_props")
+region = Rect2(240, 400, 32, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_books"]
+atlas = ExtResource("9_props")
+region = Rect2(336, 416, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_barrel"]
+atlas = ExtResource("9_props")
+region = Rect2(432, 384, 48, 64)
+
+[sub_resource type="StyleBoxFlat" id="Style_status"]
+content_margin_left = 7.0
+content_margin_top = 3.0
+content_margin_right = 7.0
+content_margin_bottom = 3.0
+bg_color = Color(0.056, 0.092, 0.13, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.37, 0.52, 0.59, 0.82)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="Style_recipe"]
+content_margin_left = 6.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+bg_color = Color(0.075, 0.075, 0.13, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.85, 0.68, 0.41, 0.84)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_size = 5
+shadow_color = Color(0, 0, 0, 0.32)
+shadow_offset = Vector2(0, 3)
+
+[node name="AlchemyTable" type="Node2D" unique_id=1024165922]
+script = ExtResource("1_stage")
+
+[node name="Lighting" type="CanvasModulate" parent="." unique_id=567995118]
+color = Color(0.88, 0.89, 0.96, 1)
+
+[node name="Tiles" type="Node2D" parent="." unique_id=1437449933]
+
+[node name="Floor" type="TileMapLayer" parent="Tiles" unique_id=1088971853]
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAAAAAAAAAEAAAABAAAAAAAAAAIAAAABAAAAAAAAAAQAAAADAAAAAAAAAAUAAAABAAAAAAAAAAYAAAABAAAAAAAAAAcAAAABAAAAAAAAAAgAAAABAAAAAAAAAAkAAAABAAAAAAAAAAoAAAABAAAAAAAAAAsAAAABAAAAAAAAAAwAAAABAAAAAAAAAA0AAAABAAAAAAAAAA4AAAABAAAAAAAAAA8AAAABAAAAAAAAABAAAAABAAAAAAABAAAAAAABAAAAAAABAAEAAAABAAAAAAABAAIAAAABAAAAAAABAAQAAAADAAAAAAABAAUAAAABAAAAAAABAAYAAAABAAAAAAABAAcAAAABAAAAAAABAAgAAAABAAAAAAABAAkAAAABAAAAAAABAAoAAAABAAAAAAABAAsAAAABAAAAAAABAAwAAAABAAAAAAABAA0AAAABAAAAAAABAA4AAAABAAAAAAABAA8AAAABAAAAAAABABAAAAABAAAAAAACAAAAAAABAAAAAAACAAEAAAABAAAAAAACAAIAAAABAAAAAAACAAQAAAADAAAAAAACAAUAAAABAAAAAAACAAYAAAABAAAAAAACAAcAAAABAAAAAAACAAgAAAABAAAAAAACAAkAAAABAAAAAAACAAoAAAABAAAAAAACAAsAAAABAAAAAAACAAwAAAABAAAAAAACAA0AAAABAAAAAAACAA4AAAABAAAAAAACAA8AAAABAAAAAAACABAAAAABAAAAAAADAAAAAAABAAAAAAADAAEAAAABAAAAAAADAAIAAAABAAAAAAADAAQAAAADAAAAAAADAAUAAAABAAAAAAADAAYAAAABAAAAAAADAAcAAAABAAAAAAADAAgAAAABAAAAAAADAAkAAAABAAAAAAADAAoAAAABAAAAAAADAAsAAAACAAAAAAADAAwAAAABAAAAAAADAA0AAAABAAAAAAADAA4AAAABAAAAAAADAA8AAAABAAAAAAADABAAAAABAAAAAAAEAAAAAAABAAAAAAAEAAEAAAABAAAAAAAEAAIAAAABAAAAAAAEAAQAAAADAAAAAAAEAAUAAAABAAAAAAAEAAYAAAABAAAAAAAEAAcAAAABAAAAAAAEAAgAAAABAAAAAAAEAAkAAAABAAAAAAAEAAoAAAABAAAAAAAEAAsAAAACAAAAAAAEAAwAAAABAAAAAAAEAA0AAAABAAAAAAAEAA4AAAABAAAAAAAEAA8AAAABAAAAAAAEABAAAAABAAAAAAAFAAAAAAABAAAAAAAFAAEAAAABAAAAAAAFAAIAAAABAAAAAAAFAAQAAAADAAAAAAAFAAUAAAABAAAAAAAFAAYAAAABAAAAAAAFAAcAAAABAAAAAAAFAAgAAAABAAAAAAAFAAkAAAABAAAAAAAFAAoAAAABAAAAAAAFAAsAAAABAAAAAAAFAAwAAAABAAAAAAAFAA0AAAABAAAAAAAFAA4AAAABAAAAAAAFAA8AAAABAAAAAAAFABAAAAABAAAAAAAGAAAAAAABAAAAAAAGAAEAAAABAAAAAAAGAAIAAAABAAAAAAAGAAUAAAACAAAAAAAGAAYAAAABAAAAAAAGAAcAAAABAAAAAAAGAAgAAAABAAAAAAAGAAkAAAABAAAAAAAGAAsAAAABAAAAAAAGAAwAAAABAAAAAAAGAA0AAAABAAAAAAAGAA4AAAABAAAAAAAGAA8AAAABAAAAAAAGABAAAAABAAAAAAAHAAAAAAABAAAAAAAHAAEAAAABAAAAAAAHAAIAAAABAAAAAAAHAAMAAAABAAAAAAAHAAUAAAACAAAAAAAHAAYAAAABAAAAAAAHAAcAAAABAAAAAAAHAAgAAAABAAAAAAAHAAkAAAABAAAAAAAHAAoAAAACAAAAAAAHAAsAAAABAAAAAAAHAAwAAAABAAAAAAAHAA0AAAACAAAAAAAHAA4AAAABAAAAAAAHAA8AAAABAAAAAAAHABAAAAABAAAAAAAIAAAAAAABAAAAAAAIAAEAAAABAAAAAAAIAAIAAAABAAAAAAAIAAUAAAACAAAAAAAIAAYAAAABAAAAAAAIAAcAAAABAAAAAAAIAAgAAAABAAAAAAAIAAkAAAABAAAAAAAIAAoAAAABAAAAAAAIAAsAAAABAAAAAAAIAAwAAAABAAAAAAAIAA0AAAABAAAAAAAIAA4AAAABAAAAAAAIAA8AAAABAAAAAAAIABAAAAABAAAAAAAJAAAAAAABAAAAAAAJAAEAAAABAAAAAAAJAAIAAAABAAAAAAAJAAQAAAADAAAAAAAJAAUAAAABAAAAAAAJAAYAAAABAAAAAAAJAAcAAAABAAAAAAAJAAgAAAABAAAAAAAJAAkAAAABAAAAAAAJAAoAAAABAAAAAAAJAAsAAAABAAAAAAAJAAwAAAABAAAAAAAJAA0AAAABAAAAAAAJAA4AAAABAAAAAAAJAA8AAAABAAAAAAAJABAAAAABAAAAAAAKAAAAAAABAAAAAAAKAAEAAAABAAAAAAAKAAIAAAABAAAAAAAKAAQAAAADAAAAAAAKAAUAAAABAAAAAAAKAAYAAAABAAAAAAAKAAcAAAABAAAAAAAKAAgAAAABAAAAAAAKAAkAAAABAAAAAAAKAAoAAAABAAAAAAAKAAsAAAABAAAAAAAKAAwAAAABAAAAAAAKAA0AAAABAAAAAAAKAA4AAAABAAAAAAAKAA8AAAABAAAAAAAKABAAAAABAAAAAAALAAAAAAABAAAAAAALAAEAAAABAAAAAAALAAIAAAABAAAAAAALAAQAAAADAAAAAAALAAUAAAABAAAAAAALAAYAAAABAAAAAAALAAcAAAABAAAAAAALAAgAAAABAAAAAAALAAkAAAABAAAAAAALAAoAAAABAAAAAAALAAsAAAABAAAAAAALAAwAAAABAAAAAAALAA0AAAABAAAAAAALAA4AAAABAAAAAAALAA8AAAABAAAAAAALABAAAAABAAAAAAAMAAAAAAABAAAAAAAMAAEAAAABAAAAAAAMAAIAAAABAAAAAAAMAAQAAAADAAAAAAAMAAUAAAABAAAAAAAMAAYAAAABAAAAAAAMAAcAAAABAAAAAAAMAAgAAAABAAAAAAAMAAkAAAABAAAAAAAMAAoAAAABAAAAAAAMAAsAAAABAAAAAAAMAAwAAAABAAAAAAAMAA0AAAABAAAAAAAMAA4AAAACAAAAAAAMAA8AAAABAAAAAAAMABAAAAABAAAAAAANAAAAAAABAAAAAAANAAEAAAABAAAAAAANAAIAAAABAAAAAAANAAQAAAADAAAAAAANAAUAAAABAAAAAAANAAYAAAABAAAAAAANAAcAAAABAAAAAAANAAgAAAABAAAAAAANAAkAAAABAAAAAAANAAoAAAABAAAAAAANAAsAAAABAAAAAAANAAwAAAABAAAAAAANAA0AAAABAAAAAAANAA4AAAABAAAAAAANAA8AAAABAAAAAAANABAAAAABAAAAAAAOAAAAAAABAAAAAAAOAAEAAAABAAAAAAAOAAIAAAABAAAAAAAOAAQAAAADAAAAAAAOAAUAAAABAAAAAAAOAAYAAAACAAAAAAAOAAcAAAACAAAAAAAOAAgAAAABAAAAAAAOAAkAAAABAAAAAAAOAAoAAAABAAAAAAAOAAsAAAABAAAAAAAOAAwAAAABAAAAAAAOAA0AAAABAAAAAAAOAA4AAAABAAAAAAAOAA8AAAABAAAAAAAOABAAAAABAAAAAAAPAAAAAAABAAAAAAAPAAEAAAABAAAAAAAPAAIAAAABAAAAAAAPAAQAAAADAAAAAAAPAAUAAAABAAAAAAAPAAYAAAABAAAAAAAPAAcAAAABAAAAAAAPAAgAAAABAAAAAAAPAAkAAAABAAAAAAAPAAoAAAABAAAAAAAPAAsAAAABAAAAAAAPAAwAAAABAAAAAAAPAA0AAAABAAAAAAAPAA4AAAABAAAAAAAPAA8AAAABAAAAAAAPABAAAAABAAAAAAAQAAAAAAABAAAAAAAQAAEAAAABAAAAAAAQAAIAAAABAAAAAAAQAAQAAAADAAAAAAAQAAUAAAABAAAAAAAQAAYAAAABAAAAAAAQAAcAAAABAAAAAAAQAAgAAAABAAAAAAAQAAkAAAABAAAAAAAQAAoAAAABAAAAAAAQAAsAAAABAAAAAAAQAAwAAAABAAAAAAAQAA0AAAABAAAAAAAQAA4AAAABAAAAAAAQAA8AAAABAAAAAAAQABAAAAABAAAAAAARAAAAAAABAAAAAAARAAEAAAABAAAAAAARAAIAAAABAAAAAAARAAQAAAADAAAAAAARAAUAAAABAAAAAAARAAYAAAABAAAAAAARAAcAAAABAAAAAAARAAgAAAABAAAAAAARAAkAAAABAAAAAAARAAoAAAABAAAAAAARAAsAAAABAAAAAAARAAwAAAABAAAAAAARAA0AAAABAAAAAAARAA4AAAABAAAAAAARAA8AAAABAAAAAAARABAAAAABAAAAAAASAAAAAAABAAAAAAASAAEAAAABAAAAAAASAAIAAAABAAAAAAASAAUAAAABAAAAAAASAAYAAAABAAAAAAASAAcAAAABAAAAAAASAAgAAAABAAAAAAASAAkAAAABAAAAAAASAAoAAAABAAAAAAASAAsAAAABAAAAAAASAAwAAAABAAAAAAASAA0AAAABAAAAAAASAA4AAAABAAAAAAASAA8AAAABAAAAAAASABAAAAABAAAAAAATAAAAAAABAAAAAAATAAEAAAABAAAAAAATAAIAAAABAAAAAAATAAUAAAABAAAAAAATAAYAAAABAAAAAAATAAcAAAABAAAAAAATAAgAAAABAAAAAAATAAkAAAABAAAAAAATAAoAAAABAAAAAAATAAsAAAABAAAAAAATAAwAAAABAAAAAAATAA0AAAABAAAAAAATAA4AAAABAAAAAAATAA8AAAABAAAAAAATABAAAAABAAAAAAAUAAAAAAABAAAAAAAUAAEAAAABAAAAAAAUAAIAAAABAAAAAAAUAAUAAAABAAAAAAAUAAYAAAABAAAAAAAUAAcAAAABAAAAAAAUAAgAAAABAAAAAAAUAAkAAAABAAAAAAAUAAoAAAABAAAAAAAUAAsAAAABAAAAAAAUAAwAAAABAAAAAAAUAA0AAAABAAAAAAAUAA4AAAACAAAAAAAUAA8AAAACAAAAAAAUABAAAAABAAAAAAAVAAAAAAABAAAAAAAVAAEAAAABAAAAAAAVAAIAAAABAAAAAAAVAAUAAAABAAAAAAAVAAYAAAABAAAAAAAVAAcAAAABAAAAAAAVAAgAAAABAAAAAAAVAAkAAAABAAAAAAAVAAoAAAABAAAAAAAVAAsAAAABAAAAAAAVAAwAAAABAAAAAAAVAA0AAAABAAAAAAAVAA4AAAABAAAAAAAVAA8AAAABAAAAAAAVABAAAAABAAAAAAAWAAAAAAABAAAAAAAWAAEAAAABAAAAAAAWAAIAAAABAAAAAAAWAAQAAAADAAAAAAAWAAUAAAABAAAAAAAWAAYAAAABAAAAAAAWAAcAAAABAAAAAAAWAAgAAAABAAAAAAAWAAkAAAABAAAAAAAWAAoAAAABAAAAAAAWAAsAAAABAAAAAAAWAAwAAAABAAAAAAAWAA0AAAABAAAAAAAWAA4AAAABAAAAAAAWAA8AAAABAAAAAAAWABAAAAABAAAAAAAXAAAAAAABAAAAAAAXAAEAAAABAAAAAAAXAAIAAAABAAAAAAAXAAQAAAADAAAAAAAXAAUAAAABAAAAAAAXAAYAAAABAAAAAAAXAAcAAAABAAAAAAAXAAgAAAABAAAAAAAXAAkAAAABAAAAAAAXAAoAAAABAAAAAAAXAAsAAAABAAAAAAAXAAwAAAABAAAAAAAXAA0AAAABAAAAAAAXAA4AAAABAAAAAAAXAA8AAAABAAAAAAAXABAAAAABAAAAAAAYAAAAAAABAAAAAAAYAAEAAAABAAAAAAAYAAIAAAABAAAAAAAYAAQAAAADAAAAAAAYAAUAAAABAAAAAAAYAAYAAAABAAAAAAAYAAcAAAABAAAAAAAYAAgAAAABAAAAAAAYAAkAAAABAAAAAAAYAAoAAAABAAAAAAAYAAsAAAABAAAAAAAYAAwAAAABAAAAAAAYAA0AAAABAAAAAAAYAA4AAAABAAAAAAAYAA8AAAABAAAAAAAYABAAAAABAAAAAAAZAAAAAAABAAAAAAAZAAEAAAABAAAAAAAZAAIAAAABAAAAAAAZAAQAAAADAAAAAAAZAAUAAAABAAAAAAAZAAYAAAABAAAAAAAZAAcAAAABAAAAAAAZAAgAAAABAAAAAAAZAAkAAAABAAAAAAAZAAoAAAABAAAAAAAZAAsAAAABAAAAAAAZAAwAAAABAAAAAAAZAA0AAAACAAAAAAAZAA4AAAABAAAAAAAZAA8AAAABAAAAAAAZABAAAAABAAAAAAAaAAAAAAABAAAAAAAaAAEAAAABAAAAAAAaAAIAAAABAAAAAAAaAAQAAAADAAAAAAAaAAUAAAABAAAAAAAaAAYAAAABAAAAAAAaAAcAAAABAAAAAAAaAAgAAAABAAAAAAAaAAkAAAABAAAAAAAaAAoAAAABAAAAAAAaAAsAAAACAAAAAAAaAAwAAAABAAAAAAAaAA0AAAABAAAAAAAaAA4AAAABAAAAAAAaAA8AAAABAAAAAAAaABAAAAABAAAAAAAbAAAAAAABAAAAAAAbAAEAAAABAAAAAAAbAAIAAAABAAAAAAAbAAQAAAADAAAAAAAbAAUAAAABAAAAAAAbAAYAAAABAAAAAAAbAAcAAAABAAAAAAAbAAgAAAABAAAAAAAbAAkAAAABAAAAAAAbAAoAAAABAAAAAAAbAAsAAAABAAAAAAAbAAwAAAABAAAAAAAbAA0AAAABAAAAAAAbAA4AAAABAAAAAAAbAA8AAAABAAAAAAAbABAAAAABAAAAAAAcAAAAAAABAAAAAAAcAAEAAAABAAAAAAAcAAIAAAABAAAAAAAcAAQAAAADAAAAAAAcAAUAAAABAAAAAAAcAAYAAAABAAAAAAAcAAcAAAACAAAAAAAcAAgAAAABAAAAAAAcAAkAAAABAAAAAAAcAAoAAAABAAAAAAAcAAsAAAABAAAAAAAcAAwAAAABAAAAAAAcAA0AAAABAAAAAAAcAA4AAAABAAAAAAAcAA8AAAABAAAAAAAcABAAAAABAAAAAAAdAAAAAAABAAAAAAAdAAEAAAABAAAAAAAdAAIAAAABAAAAAAAdAAQAAAADAAAAAAAdAAUAAAABAAAAAAAdAAYAAAABAAAAAAAdAAcAAAABAAAAAAAdAAgAAAABAAAAAAAdAAkAAAABAAAAAAAdAAoAAAABAAAAAAAdAAsAAAABAAAAAAAdAAwAAAABAAAAAAAdAA0AAAABAAAAAAAdAA4AAAABAAAAAAAdAA8AAAABAAAAAAAdABAAAAABAAAAAAAGAAoAAAABAAAAAAAdAAMAAAABAAAAAAAcAAMAAAABAAAAAAAbAAMAAAABAAAAAAAaAAMAAAABAAAAAAAZAAMAAAABAAAAAAAYAAMAAAABAAAAAAAXAAMAAAABAAAAAAAWAAMAAAABAAAAAAAVAAMAAAABAAAAAAAUAAMAAAABAAAAAAATAAMAAAABAAAAAAASAAMAAAABAAAAAAARAAMAAAABAAAAAAAQAAMAAAABAAAAAAAPAAMAAAABAAAAAAAOAAMAAAABAAAAAAANAAMAAAABAAAAAAAMAAMAAAABAAAAAAALAAMAAAABAAAAAAAKAAMAAAABAAAAAAAJAAMAAAABAAAAAAAIAAMAAAABAAAAAAAGAAMAAAABAAAAAAAFAAMAAAABAAAAAAAEAAMAAAABAAAAAAADAAMAAAABAAAAAAACAAMAAAABAAAAAAABAAMAAAABAAAAAAAAAAMAAAABAAAAAAAIAAQAAAADAAAAAAAHAAQAAAADAAAAAAAGAAQAAAADAAAAAAASAAQAAAADAAAAAAATAAQAAAADAAAAAAAUAAQAAAADAAAAAAAVAAQAAAADAAAAAAA=")
+tile_set = ExtResource("3_tiles")
+
+[node name="Carpet" type="TileMapLayer" parent="Tiles" unique_id=1054081945]
+tile_map_data = PackedByteArray("AAANAAQAAAAAAAIAAAANAAUAAAAAAAIAAAANAAYAAAAAAAIAAAANAAcAAAAAAAIAAAANAAgAAAAAAAIAAAANAAkAAAAAAAIAAAANAAoAAAAAAAIAAAANAAsAAAAAAAIAAAANAAwAAAAAAAIAAAANAA0AAAAAAAIAAAANAA4AAAADAAIAAAAOAA4AAAADAAIAAAAPAA4AAAADAAIAAAAQAA4AAAADAAIAAAAQAAQAAAACAAIAAAAQAAUAAAACAAIAAAAQAAYAAAACAAIAAAAQAAcAAAACAAIAAAAQAAgAAAACAAIAAAAQAAkAAAACAAIAAAAQAAoAAAACAAIAAAAQAAsAAAACAAIAAAAQAAwAAAACAAIAAAAQAA0AAAACAAIAAAAOAAwAAAABAAIAAAAOAA0AAAABAAIAAAAPAA0AAAABAAIAAAAPAAwAAAABAAIAAAAPAAsAAAABAAIAAAAPAAoAAAABAAIAAAAPAAkAAAABAAIAAAAPAAgAAAABAAIAAAAOAAkAAAABAAIAAAAOAAoAAAABAAIAAAAOAAsAAAABAAIAAAAOAAgAAAABAAIAAAAOAAcAAAABAAIAAAAOAAYAAAABAAIAAAAOAAUAAAABAAIAAAAOAAQAAAABAAIAAAAPAAQAAAABAAIAAAAPAAUAAAABAAIAAAAPAAYAAAABAAIAAAAPAAcAAAABAAIAAAA=")
+tile_set = ExtResource("3_tiles")
+
+[node name="Wall" type="Node2D" parent="Tiles" unique_id=758263135]
+
+[node name="ceil" type="TileMapLayer" parent="Tiles/Wall" unique_id=1644137252]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAEAAAABAAAAAAAAAAEAAAACAAAAAAAAAAEAAAADAAAAAAAAAAEAAAAEAAAAAAAAAAEAAAAFAAAAAAAAAAEAAAAGAAAAAAAAAAEAAAAHAAAAAAAAAAEAAAAIAAAAAAAAAAEAAAAJAAAAAAAAAAEAAAAKAAAAAAAAAAEAAAALAAAAAAAAAAEAAAAMAAAAAAAAAAEAAAANAAAAAAAAAAEAAAAOAAAAAAAAAAEAAAAPAAAAAAAAAAEAAAAQAAAAAAAAAAEAAAARAAAAAAAAAAEAAAASAAAAAAAAAAEAAAATAAAAAAAAAAEAAAAUAAAAAAAAAAEAAAAVAAAAAAAAAAEAAAAWAAAAAAAAAAEAAAAXAAAAAAAAAAEAAAAYAAAAAAAAAAEAAAAZAAAAAAAAAAEAAAAaAAAAAAAAAAEAAAAbAAAAAAAAAAEAAAAcAAAAAAAAAAEAAAAdAAAAAAAAAAEAAAA=")
+tile_set = ExtResource("3_tiles")
+
+[node name="corner" type="TileMapLayer" parent="Tiles/Wall" unique_id=1655718618]
+tile_map_data = PackedByteArray("AAAAAAMAAAACAAEAAAAYAAMAAAACAAEAAAAFAAMAAAACAAEAAAAKAAMAAAACAAEAAAABAAMAAAACAAEAAAACAAMAAAACAAEAAAADAAMAAAACAAEAAAAEAAMAAAACAAEAAAAGAAMAAAACAAEAAAAHAAMAAAACAAEAAAAIAAMAAAACAAEAAAAJAAMAAAACAAEAAAALAAMAAAACAAEAAAAMAAMAAAACAAEAAAANAAMAAAACAAEAAAAOAAMAAAACAAEAAAAPAAMAAAACAAEAAAAQAAMAAAACAAEAAAARAAMAAAACAAEAAAASAAMAAAACAAEAAAAUAAMAAAACAAEAAAAVAAMAAAACAAEAAAAWAAMAAAACAAEAAAAXAAMAAAACAAEAAAAZAAMAAAACAAEAAAAaAAMAAAACAAEAAAAbAAMAAAACAAEAAAAcAAMAAAACAAEAAAAdAAMAAAACAAEAAAATAAMAAAACAAEAAAA=")
+tile_set = ExtResource("3_tiles")
+
+[node name="pillar" type="TileMapLayer" parent="Tiles/Wall" unique_id=550187922]
+tile_map_data = PackedByteArray("AAAAAAMAAAADAAEAAAATAAMAAAADAAEAAAAYAAMAAAADAAEAAAAAAAAAAAADAAEAAAAAAAEAAAADAAEAAAAAAAIAAAADAAEAAAAFAAAAAAADAAEAAAAFAAEAAAADAAEAAAAFAAIAAAADAAEAAAAKAAAAAAADAAEAAAAKAAEAAAADAAEAAAAKAAIAAAADAAEAAAATAAAAAAADAAEAAAATAAEAAAADAAEAAAATAAIAAAADAAEAAAAYAAAAAAADAAEAAAAYAAEAAAADAAEAAAAYAAIAAAADAAEAAAAdAAAAAAADAAEAAAAdAAEAAAADAAEAAAAdAAIAAAADAAEAAAAFAAMAAAADAAEAAAAKAAMAAAADAAEAAAAdAAMAAAADAAEAAAA=")
+tile_set = ExtResource("3_tiles")
+
+[node name="WallDecor" type="Node2D" parent="." unique_id=471037216]
+
+[node name="BannerLeft" type="Sprite2D" parent="WallDecor" unique_id=123316631]
+position = Vector2(158, 44)
+scale = Vector2(0.75, 0.75)
+texture = SubResource("Atlas_banner")
+offset = Vector2(0, -24)
+
+[node name="BannerRight" type="Sprite2D" parent="WallDecor" unique_id=484764921]
+position = Vector2(322, 44)
+scale = Vector2(0.75, 0.75)
+texture = SubResource("Atlas_banner")
+offset = Vector2(0, -24)
+
+[node name="HerbsLeft" type="Sprite2D" parent="WallDecor" unique_id=2118385645]
+position = Vector2(98, 40)
+scale = Vector2(0.68, 0.68)
+texture = SubResource("Atlas_herbs")
+offset = Vector2(0, -17)
+
+[node name="HerbsRight" type="Sprite2D" parent="WallDecor" unique_id=1305761897]
+position = Vector2(382, 40)
+scale = Vector2(0.68, 0.68)
+texture = SubResource("Atlas_herbs")
+offset = Vector2(0, -17)
+
+[node name="SconceLeft" type="Sprite2D" parent="WallDecor" unique_id=1500196789]
+position = Vector2(196, 42)
+scale = Vector2(0.75, 0.75)
+texture = SubResource("Atlas_sconce")
+offset = Vector2(0, -14)
+
+[node name="Glow" type="PointLight2D" parent="WallDecor/SconceLeft" unique_id=541381423]
+position = Vector2(0, -18)
+color = Color(1, 0.76, 0.42, 1)
+energy = 0.55
+texture = SubResource("LightTex_radial")
+texture_scale = 1.25
+
+[node name="SconceRight" type="Sprite2D" parent="WallDecor" unique_id=257299875]
+position = Vector2(284, 42)
+scale = Vector2(0.75, 0.75)
+texture = SubResource("Atlas_sconce")
+offset = Vector2(0, -14)
+
+[node name="Glow" type="PointLight2D" parent="WallDecor/SconceRight" unique_id=488277857]
+position = Vector2(0, -18)
+color = Color(1, 0.76, 0.42, 1)
+energy = 0.55
+texture = SubResource("LightTex_radial")
+texture_scale = 1.25
+
+[node name="Boundaries" type="StaticBody2D" parent="." unique_id=1408516846]
+
+[node name="West" type="CollisionShape2D" parent="Boundaries" unique_id=1029108368]
+position = Vector2(8, 0)
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_bounds")
+
+[node name="BehindGate" type="CollisionShape2D" parent="Boundaries"]
+position = Vector2(0, 36)
+rotation = 3.1415927
+shape = SubResource("WorldBoundaryShape2D_bounds")
+
+[node name="NorthLeft" type="CollisionShape2D" parent="Boundaries" unique_id=1696716390]
+position = Vector2(111, 52)
+shape = SubResource("Rectangle_north_side")
+
+[node name="NorthRight" type="CollisionShape2D" parent="Boundaries" unique_id=2015997605]
+position = Vector2(369, 52)
+shape = SubResource("Rectangle_north_side")
+
+[node name="South" type="CollisionShape2D" parent="Boundaries" unique_id=1883836956]
+position = Vector2(0, 266)
+shape = SubResource("WorldBoundaryShape2D_bounds")
+
+[node name="East" type="CollisionShape2D" parent="Boundaries" unique_id=809961056]
+position = Vector2(472, 0)
+rotation = 4.712389
+shape = SubResource("WorldBoundaryShape2D_bounds")
+
+[node name="Objects" type="Node2D" parent="." unique_id=1457971889]
+y_sort_enabled = true
+
+[node name="StarGate" parent="Objects" unique_id=1649143805 instance=ExtResource("5_gate")]
+position = Vector2(240, 50)
+
+[node name="IvyBookshelf" type="StaticBody2D" parent="Objects" unique_id=1531254143]
+position = Vector2(42, 96)
+
+[node name="Sprite" type="Sprite2D" parent="Objects/IvyBookshelf" unique_id=55427504]
+scale = Vector2(0.7, 0.7)
+texture = SubResource("Atlas_bookshelf")
+offset = Vector2(0, -39)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/IvyBookshelf" unique_id=1719280487]
+position = Vector2(0, -16)
+shape = SubResource("Rectangle_wall_prop")
+
+[node name="DistillationBench" type="StaticBody2D" parent="Objects" unique_id=766077651]
+position = Vector2(106, 86)
+
+[node name="Sprite" type="Sprite2D" parent="Objects/DistillationBench" unique_id=20030266]
+scale = Vector2(0.7, 0.7)
+texture = SubResource("Atlas_distill")
+offset = Vector2(0, -30)
+
+[node name="Glow" type="PointLight2D" parent="Objects/DistillationBench" unique_id=18182577]
+position = Vector2(-6, -24)
+color = Color(1, 0.65, 0.34, 1)
+energy = 0.42
+texture = SubResource("LightTex_radial")
+texture_scale = 0.9
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/DistillationBench" unique_id=1782842223]
+position = Vector2(0, -16)
+shape = SubResource("Rectangle_wall_prop")
+
+[node name="CrystalDrawers" type="StaticBody2D" parent="Objects" unique_id=415012511]
+position = Vector2(442, 86)
+
+[node name="Sprite" type="Sprite2D" parent="Objects/CrystalDrawers" unique_id=386904727]
+scale = Vector2(0.7, 0.7)
+texture = SubResource("Atlas_drawers")
+offset = Vector2(0, -26)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/CrystalDrawers" unique_id=334632069]
+position = Vector2(0, -10)
+shape = SubResource("Rectangle_corner_prop")
+
+[node name="Recipe" type="Area2D" parent="Objects" unique_id=1121326960]
+position = Vector2(142, 152)
+collision_layer = 0
+monitorable = false
+
+[node name="Range" type="CollisionShape2D" parent="Objects/Recipe" unique_id=2110227772]
+shape = SubResource("Rectangle_lectern_area")
+
+[node name="Body" type="StaticBody2D" parent="Objects/Recipe" unique_id=1523866448]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/Recipe/Body" unique_id=945453516]
+position = Vector2(0, -6)
+shape = SubResource("Rectangle_lectern_body")
+
+[node name="Sprite" type="Sprite2D" parent="Objects/Recipe" unique_id=851317976]
+scale = Vector2(0.68, 0.68)
+texture = SubResource("Atlas_lectern")
+offset = Vector2(0, -29)
+
+[node name="RecipeTitle" type="Label" parent="Objects/Recipe" unique_id=338250072]
+z_index = 2
+offset_left = -36.0
+offset_top = 3.0
+offset_right = 36.0
+offset_bottom = 15.0
+theme_override_colors/font_color = Color(0.96, 0.86, 0.67, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.08, 0.16, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 7
+text = "炼金书"
+horizontal_alignment = 1
+
+[node name="Station" type="Area2D" parent="Objects" unique_id=829019842]
+position = Vector2(240, 148)
+collision_layer = 0
+monitorable = false
+
+[node name="Range" type="CollisionShape2D" parent="Objects/Station" unique_id=654076421]
+position = Vector2(0, 14)
+shape = SubResource("Rectangle_station")
+
+[node name="Blocker" type="StaticBody2D" parent="Objects/Station" unique_id=1118677001]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Station/Blocker" unique_id=659969639]
+position = Vector2(0, -8)
+shape = SubResource("Rectangle_pot")
+
+[node name="Rune" type="Sprite2D" parent="Objects/Station" unique_id=130993986]
+z_index = -1
+position = Vector2(0, 34)
+scale = Vector2(0.75, 0.75)
+texture = SubResource("Atlas_rune")
+offset = Vector2(0, -14)
+
+[node name="Cauldron" type="Sprite2D" parent="Objects/Station" unique_id=2003893493]
+scale = Vector2(0.7, 0.7)
+texture = SubResource("Atlas_cauldron")
+offset = Vector2(0, -32)
+
+[node name="HearthGlow" type="PointLight2D" parent="Objects/Station" unique_id=734786842]
+position = Vector2(0, -8)
+color = Color(1, 0.54, 0.24, 1)
+energy = 0.6
+texture = SubResource("LightTex_radial")
+texture_scale = 1.15
+
+[node name="Liquid" type="Node2D" parent="Objects/Station" unique_id=8539065]
+position = Vector2(0, -35)
+scale = Vector2(1.1, 1.1)
+script = ExtResource("2_liquid")
+
+[node name="AttentionCore" type="Sprite2D" parent="Objects/Station" unique_id=1559527996]
+visible = false
+position = Vector2(0, -35)
+texture = ExtResource("12_core")
+
+[node name="Pickup" type="Area2D" parent="Objects/Station"]
+position = Vector2(0, -32)
+collision_layer = 0
+monitorable = false
+
+[node name="Range" type="CollisionShape2D" parent="Objects/Station/Pickup"]
+shape = SubResource("Rectangle_core")
+
+[node name="Supplies" type="Node2D" parent="Objects" unique_id=1478522701]
+position = Vector2(356, 156)
+
+[node name="Cabinet" type="Sprite2D" parent="Objects/Supplies" unique_id=394191150]
+scale = Vector2(0.65, 0.65)
+texture = SubResource("Atlas_cabinet")
+offset = Vector2(0, -76)
+
+[node name="RackBody" type="StaticBody2D" parent="Objects/Supplies" unique_id=771059777]
+position = Vector2(0, -46)
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/Supplies/RackBody" unique_id=1098707432]
+shape = SubResource("Rectangle_cabinet_body")
+
+[node name="Cold" type="Area2D" parent="Objects/Supplies" unique_id=11990333]
+position = Vector2(-25.35, 0)
+collision_layer = 0
+monitorable = false
+
+[node name="Range" type="CollisionShape2D" parent="Objects/Supplies/Cold" unique_id=991258815]
+position = Vector2(0, 6)
+shape = SubResource("Rectangle_supply")
+
+[node name="Bottle" type="Sprite2D" parent="Objects/Supplies/Cold" unique_id=1615692596]
+position = Vector2(0, -57.2)
+scale = Vector2(0.65, 0.65)
+texture = SubResource("Atlas_cold")
+offset = Vector2(0, -14)
+
+[node name="Name" type="Label" parent="Objects/Supplies/Cold" unique_id=1647349336]
+offset_left = -10.0
+offset_top = -54.0
+offset_right = 10.0
+offset_bottom = -43.0
+theme_override_colors/font_color = Color(0.67, 0.92, 1, 1)
+theme_override_colors/font_outline_color = Color(0.14, 0.12, 0.2, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 6
+text = "冱冽"
+horizontal_alignment = 1
+
+[node name="Heat" type="Area2D" parent="Objects/Supplies" unique_id=33432448]
+position = Vector2(-8.45, 0)
+collision_layer = 0
+monitorable = false
+
+[node name="Range" type="CollisionShape2D" parent="Objects/Supplies/Heat" unique_id=415962591]
+position = Vector2(0, 6)
+shape = SubResource("Rectangle_supply")
+
+[node name="Bottle" type="Sprite2D" parent="Objects/Supplies/Heat" unique_id=11144814]
+position = Vector2(0, -57.2)
+scale = Vector2(0.65, 0.65)
+texture = SubResource("Atlas_heat")
+offset = Vector2(0, -14)
+
+[node name="Name" type="Label" parent="Objects/Supplies/Heat" unique_id=561953552]
+offset_left = -10.0
+offset_top = -54.0
+offset_right = 10.0
+offset_bottom = -43.0
+theme_override_colors/font_color = Color(1, 0.56, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.14, 0.12, 0.2, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 6
+text = "熛熇"
+horizontal_alignment = 1
+
+[node name="Shadow" type="Area2D" parent="Objects/Supplies" unique_id=126078667]
+position = Vector2(8.45, 0)
+collision_layer = 0
+monitorable = false
+
+[node name="Range" type="CollisionShape2D" parent="Objects/Supplies/Shadow" unique_id=646726298]
+position = Vector2(0, 6)
+shape = SubResource("Rectangle_supply")
+
+[node name="Bottle" type="Sprite2D" parent="Objects/Supplies/Shadow" unique_id=245902762]
+position = Vector2(0, -57.2)
+scale = Vector2(0.65, 0.65)
+texture = SubResource("Atlas_shadow")
+offset = Vector2(0, -14)
+
+[node name="Name" type="Label" parent="Objects/Supplies/Shadow" unique_id=1794859065]
+offset_left = -10.0
+offset_top = -54.0
+offset_right = 10.0
+offset_bottom = -43.0
+theme_override_colors/font_color = Color(0.76, 0.62, 1, 1)
+theme_override_colors/font_outline_color = Color(0.14, 0.12, 0.2, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 6
+text = "黮翳"
+horizontal_alignment = 1
+
+[node name="Honey" type="Area2D" parent="Objects/Supplies" unique_id=1885240694]
+position = Vector2(25.35, 0)
+collision_layer = 0
+monitorable = false
+
+[node name="Range" type="CollisionShape2D" parent="Objects/Supplies/Honey" unique_id=1467609672]
+position = Vector2(0, 6)
+shape = SubResource("Rectangle_supply")
+
+[node name="Bottle" type="Sprite2D" parent="Objects/Supplies/Honey" unique_id=137372971]
+position = Vector2(0, -57.2)
+scale = Vector2(0.65, 0.65)
+texture = SubResource("Atlas_honey")
+offset = Vector2(0, -14)
+
+[node name="Name" type="Label" parent="Objects/Supplies/Honey" unique_id=431294740]
+offset_left = -10.0
+offset_top = -54.0
+offset_right = 10.0
+offset_bottom = -43.0
+theme_override_colors/font_color = Color(1, 0.85, 0.39, 1)
+theme_override_colors/font_outline_color = Color(0.14, 0.12, 0.2, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 6
+text = "醴饧"
+horizontal_alignment = 1
+
+[node name="LavenderPot" type="StaticBody2D" parent="Objects" unique_id=1646968896]
+position = Vector2(22, 182)
+
+[node name="Sprite" type="Sprite2D" parent="Objects/LavenderPot" unique_id=374928239]
+scale = Vector2(0.68, 0.68)
+texture = SubResource("Atlas_lavender")
+offset = Vector2(0, -23)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/LavenderPot" unique_id=1820037365]
+position = Vector2(0, -5)
+shape = SubResource("Rectangle_small_prop")
+
+[node name="CratesLeft" type="StaticBody2D" parent="Objects" unique_id=148779367]
+position = Vector2(32, 238)
+
+[node name="Sprite" type="Sprite2D" parent="Objects/CratesLeft" unique_id=990046106]
+scale = Vector2(0.68, 0.68)
+texture = SubResource("Atlas_crates")
+offset = Vector2(0, -24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/CratesLeft" unique_id=119472595]
+position = Vector2(0, -8)
+shape = SubResource("Rectangle_corner_prop")
+
+[node name="CandlesLeft" type="StaticBody2D" parent="Objects" unique_id=18192999]
+position = Vector2(68, 240)
+
+[node name="Sprite" type="Sprite2D" parent="Objects/CandlesLeft" unique_id=94064335]
+scale = Vector2(0.68, 0.68)
+texture = SubResource("Atlas_candles")
+offset = Vector2(0, -19)
+
+[node name="Glow" type="PointLight2D" parent="Objects/CandlesLeft" unique_id=1084354996]
+position = Vector2(0, -16)
+color = Color(1, 0.78, 0.44, 1)
+energy = 0.48
+texture = SubResource("LightTex_radial")
+texture_scale = 0.75
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/CandlesLeft" unique_id=53944094]
+position = Vector2(0, -5)
+shape = SubResource("Rectangle_small_prop")
+
+[node name="BooksLeft" type="StaticBody2D" parent="Objects" unique_id=1859802626]
+position = Vector2(96, 242)
+
+[node name="Sprite" type="Sprite2D" parent="Objects/BooksLeft" unique_id=813544811]
+scale = Vector2(0.68, 0.68)
+texture = SubResource("Atlas_books")
+offset = Vector2(0, -13)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/BooksLeft" unique_id=1093027678]
+position = Vector2(0, -5)
+shape = SubResource("Rectangle_small_prop")
+
+[node name="ScrollBarrel" type="StaticBody2D" parent="Objects" unique_id=935895444]
+position = Vector2(452, 236)
+
+[node name="Sprite" type="Sprite2D" parent="Objects/ScrollBarrel" unique_id=370702307]
+scale = Vector2(0.68, 0.68)
+texture = SubResource("Atlas_barrel")
+offset = Vector2(0, -26)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/ScrollBarrel" unique_id=702632373]
+position = Vector2(0, -10)
+shape = SubResource("Rectangle_corner_prop")
+
+[node name="CandlesRight" type="StaticBody2D" parent="Objects" unique_id=381572867]
+position = Vector2(416, 240)
+
+[node name="Sprite" type="Sprite2D" parent="Objects/CandlesRight" unique_id=1150465875]
+scale = Vector2(0.68, 0.68)
+texture = SubResource("Atlas_candles")
+offset = Vector2(0, -19)
+
+[node name="Glow" type="PointLight2D" parent="Objects/CandlesRight" unique_id=233383110]
+position = Vector2(0, -16)
+color = Color(1, 0.78, 0.44, 1)
+energy = 0.48
+texture = SubResource("LightTex_radial")
+texture_scale = 0.75
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/CandlesRight" unique_id=1594808486]
+position = Vector2(0, -5)
+shape = SubResource("Rectangle_small_prop")
+
+[node name="BooksRight" type="StaticBody2D" parent="Objects" unique_id=1703422787]
+position = Vector2(390, 242)
+
+[node name="Sprite" type="Sprite2D" parent="Objects/BooksRight" unique_id=1808429524]
+scale = Vector2(0.68, 0.68)
+texture = SubResource("Atlas_books")
+offset = Vector2(0, -13)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/BooksRight" unique_id=1718993268]
+position = Vector2(0, -5)
+shape = SubResource("Rectangle_small_prop")
+
+[node name="Lumina" parent="Objects" unique_id=382826244 instance=ExtResource("4_player")]
+position = Vector2(178, 182)
+
+[node name="CarriedBottle" type="Sprite2D" parent="Objects/Lumina" unique_id=294864830]
+visible = false
+position = Vector2(13, -10)
+scale = Vector2(0.65, 0.65)
+texture = SubResource("Atlas_cold")
+
+[node name="Spirit" parent="Objects" unique_id=408031967 node_paths=PackedStringArray("player", "panel") instance=ExtResource("16_spirit")]
+player = NodePath("../Lumina")
+panel = NodePath("../../HUD/LampPanel")
+
+[node name="Glow" type="PointLight2D" parent="Objects/Spirit" unique_id=367153787]
+color = Color(0.55, 0.85, 1, 1)
+energy = 0.48
+texture = SubResource("LightTex_radial")
+texture_scale = 0.9
+
+[node name="Delivery" type="Sprite2D" parent="Objects/Spirit" unique_id=1562427243]
+visible = false
+position = Vector2(0, 17)
+scale = Vector2(0.75, 0.75)
+texture = SubResource("Atlas_cold")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=116584005]
+
+[node name="Action" type="PanelContainer" parent="HUD"]
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_status")
+
+[node name="Label" type="Label" parent="HUD/Action"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.87, 0.55, 1)
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 1
+
+[node name="RecipeCard" type="PanelContainer" parent="HUD" unique_id=709162788]
+offset_left = 10.0
+offset_top = 9.0
+theme_override_styles/panel = SubResource("Style_status")
+
+[node name="Lines" type="VBoxContainer" parent="HUD/RecipeCard" unique_id=1615914089]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="StageName" type="Label" parent="HUD/RecipeCard/Lines" unique_id=1918547168]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.99, 0.86, 0.6, 1)
+theme_override_font_sizes/font_size = 10
+text = "微光炼金台"
+
+[node name="Goal" type="Label" parent="HUD/RecipeCard/Lines" unique_id=951885753]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.92, 0.91, 1)
+theme_override_font_sizes/font_size = 9
+
+[node name="Match" type="Label" parent="HUD/RecipeCard/Lines"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.8, 0.95, 1)
+theme_override_font_sizes/font_size = 7
+
+[node name="Heat" type="PanelContainer" parent="HUD" unique_id=1279462262]
+offset_left = 315.0
+offset_top = 9.0
+offset_right = 470.0
+theme_override_styles/panel = SubResource("Style_status")
+
+[node name="Lines" type="VBoxContainer" parent="HUD/Heat" unique_id=50128029]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="Reading" type="Label" parent="HUD/Heat/Lines" unique_id=343745657]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 1
+
+[node name="Gauge" type="HBoxContainer" parent="HUD/Heat/Lines" unique_id=381294029]
+layout_mode = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="Cool" type="Label" parent="HUD/Heat/Lines/Gauge" unique_id=1636180173]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.88, 1, 1)
+theme_override_font_sizes/font_size = 8
+text = "Q 降温 "
+
+[node name="Cold" type="ColorRect" parent="HUD/Heat/Lines/Gauge" unique_id=1994826275]
+custom_minimum_size = Vector2(17, 5)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.38, 0.82, 1, 1)
+
+[node name="Warm" type="ColorRect" parent="HUD/Heat/Lines/Gauge" unique_id=217720410]
+custom_minimum_size = Vector2(17, 5)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.59, 0.95, 0.71, 1)
+
+[node name="Hot" type="ColorRect" parent="HUD/Heat/Lines/Gauge" unique_id=1954207815]
+custom_minimum_size = Vector2(17, 5)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(1, 0.48, 0.33, 1)
+
+[node name="Stoke" type="Label" parent="HUD/Heat/Lines/Gauge" unique_id=241214763]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.66, 0.45, 1)
+theme_override_font_sizes/font_size = 8
+text = " R 扇火"
+
+[node name="Progress" type="PanelContainer" parent="HUD" unique_id=1315521371]
+offset_left = 48.0
+offset_top = 241.0
+offset_right = 432.0
+offset_bottom = 263.0
+theme_override_styles/panel = SubResource("Style_status")
+
+[node name="Status" type="Label" parent="HUD/Progress" unique_id=1856692974]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.92, 0.91, 1)
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 1
+
+[node name="LampPanel" parent="HUD" unique_id=263403806 instance=ExtResource("7_lamp")]
+
+[node name="StelePanel" parent="HUD" unique_id=1904850936 instance=ExtResource("8_note")]
+theme_override_styles/panel = SubResource("Style_recipe")

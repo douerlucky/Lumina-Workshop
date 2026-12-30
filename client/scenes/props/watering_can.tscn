@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dv5s46aabe7l"]
+
+[ext_resource type="Texture2D" uid="uid://dekmsrosmhjo2" path="res://assets/props/flower_garden/sliced/watering_can.png" id="1_e1lx1"]
+[ext_resource type="Script" uid="uid://drfbmglx6u3r8" path="res://scenes/props/watering_can.gd" id="1_e3l2i"]
+
+[node name="WateringCan" type="Node2D" unique_id=1696964654]
+script = ExtResource("1_e3l2i")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1871604875]
+position = Vector2(1, -3)
+texture = ExtResource("1_e1lx1")
+flip_h = true
+
+[node name="WaterDrop" type="CPUParticles2D" parent="." unique_id=1620256486]
+position = Vector2(9, -3)
+amount = 14
+lifetime = 0.3
+randomness = 0.6
+emission_shape = 3
+emission_rect_extents = Vector2(2, 1)
+direction = Vector2(-0.4, 1)
+spread = 25.0
+gravity = Vector2(0, 120)
+scale_amount_max = 1.5
+color = Color(0.4, 0.8, 1, 1)

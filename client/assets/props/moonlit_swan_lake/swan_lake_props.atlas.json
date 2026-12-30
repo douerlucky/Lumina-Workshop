@@ -1,0 +1,193 @@
+{
+  "image": "swan_lake_props.png",
+  "base_tile_size": [
+    16,
+    16
+  ],
+  "size": [
+    192,
+    128
+  ],
+  "sprites": {
+    "swan_glide": {
+      "region": [
+        16,
+        0,
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        31
+      ]
+    },
+    "swan_ruffle": {
+      "region": [
+        64,
+        0,
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        31
+      ]
+    },
+    "goose_waddle": {
+      "region": [
+        112,
+        8,
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        23
+      ]
+    },
+    "goose_honk": {
+      "region": [
+        152,
+        8,
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        23
+      ]
+    },
+    "pier": {
+      "region": [
+        8,
+        40,
+        32,
+        40
+      ],
+      "anchor": [
+        16,
+        39
+      ]
+    },
+    "footbridge": {
+      "region": [
+        56,
+        48,
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        31
+      ]
+    },
+    "star_core_active": {
+      "region": [
+        104,
+        48,
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        31
+      ]
+    },
+    "star_core_empty": {
+      "region": [
+        152,
+        48,
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        31
+      ]
+    },
+    "cattails_a": {
+      "region": [
+        8,
+        104,
+        16,
+        24
+      ],
+      "anchor": [
+        8,
+        23
+      ]
+    },
+    "cattails_b": {
+      "region": [
+        32,
+        104,
+        16,
+        24
+      ],
+      "anchor": [
+        8,
+        23
+      ]
+    },
+    "lily_pad_a": {
+      "region": [
+        56,
+        112,
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "lily_pad_b": {
+      "region": [
+        80,
+        112,
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "orchid_wilted": {
+      "region": [
+        104,
+        104,
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        23
+      ]
+    },
+    "orchid_blooming": {
+      "region": [
+        136,
+        104,
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        23
+      ]
+    },
+    "glue_jar": {
+      "region": [
+        168,
+        112,
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        15
+      ]
+    }
+  }
+}
